@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 330" font-family="-apple-system,'PingFang SC','Microsoft YaHei','Noto Sans CJK SC','WenQuanYi Zen Hei',sans-serif">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#64748b"/></marker></defs>
+<rect x="1" y="1" width="798" height="328" rx="14" fill="#fff" stroke="#e5e7eb"/>
+<text x="30" y="46" font-size="15" font-weight="700" fill="#1f2937">同步前</text>
+<line x1="110" y1="80" x2="520" y2="80" stroke="#3b82f6" stroke-width="3"/>
+<g fill="#3b82f6"><circle cx="120" cy="80" r="11"/><circle cx="210" cy="80" r="11"/><circle cx="300" cy="80" r="11"/></g>
+<g fill="#fff" stroke="#3b82f6" stroke-width="3"><circle cx="400" cy="80" r="11"/><circle cx="500" cy="80" r="11"/></g>
+<text x="450" y="58" text-anchor="middle" font-size="12" fill="#2563eb">作者的新提交</text>
+<text x="540" y="85" font-size="13" fill="#2563eb">上游最新</text>
+<path d="M300 80 Q330 128 380 128" fill="none" stroke="#f59e0b" stroke-width="3"/>
+<rect x="380" y="116" width="24" height="24" rx="4" fill="#f59e0b"/>
+<text x="416" y="133" font-size="13" fill="#92400e">你的 1 个提交：工具 + 补丁 + 你自己的新文件</text>
+<line x1="400" y1="156" x2="400" y2="196" stroke="#64748b" stroke-width="2" marker-end="url(#a)"/>
+<text x="414" y="172" font-size="13" fill="#475569">git rebase：把你的提交挪到最新后面</text><text x="414" y="192" font-size="12" fill="#94a3b8">不会冲突，因为你的提交里没有上游文件</text>
+<text x="30" y="226" font-size="15" font-weight="700" fill="#1f2937">同步后</text>
+<line x1="110" y1="260" x2="600" y2="260" stroke="#3b82f6" stroke-width="3"/>
+<g fill="#3b82f6"><circle cx="120" cy="260" r="11"/><circle cx="210" cy="260" r="11"/><circle cx="300" cy="260" r="11"/><circle cx="400" cy="260" r="11"/><circle cx="500" cy="260" r="11"/></g>
+<rect x="588" y="248" width="24" height="24" rx="4" fill="#f59e0b"/>
+<text x="624" y="265" font-size="13" fill="#92400e">你的提交</text>
+<text x="300" y="300" text-anchor="middle" font-size="13" fill="#2563eb">上游代码：原封不动</text>
+<text x="600" y="300" text-anchor="middle" font-size="13" fill="#64748b">然后把便利贴贴回去</text>
+</svg>

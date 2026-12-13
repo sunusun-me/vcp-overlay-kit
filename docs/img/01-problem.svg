@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 340" font-family="-apple-system,'PingFang SC','Microsoft YaHei','Noto Sans CJK SC','WenQuanYi Zen Hei',sans-serif">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#64748b"/></marker></defs>
+<rect x="1" y="1" width="798" height="338" rx="14" fill="#fff" stroke="#e5e7eb"/>
+<line x1="400" y1="20" x2="400" y2="320" stroke="#e5e7eb" stroke-dasharray="4 4"/>
+<text x="200" y="40" text-anchor="middle" font-size="18" font-weight="700" fill="#1f2937">以前：直接在书上改</text>
+<text x="600" y="40" text-anchor="middle" font-size="18" font-weight="700" fill="#1f2937">现在：改用便利贴</text>
+<rect x="110" y="58" width="180" height="140" rx="6" fill="#f8fafc" stroke="#cbd5e1"/>
+<g stroke-width="7" stroke-linecap="round">
+<line x1="128" y1="78" x2="270" y2="78" stroke="#93c5fd"/><line x1="128" y1="96" x2="240" y2="96" stroke="#f59e0b"/>
+<line x1="128" y1="114" x2="262" y2="114" stroke="#93c5fd"/><line x1="128" y1="132" x2="250" y2="132" stroke="#93c5fd"/>
+<line x1="128" y1="150" x2="226" y2="150" stroke="#f59e0b"/><line x1="128" y1="168" x2="268" y2="168" stroke="#93c5fd"/>
+<line x1="128" y1="184" x2="236" y2="184" stroke="#f59e0b"/></g>
+<line x1="200" y1="204" x2="200" y2="238" stroke="#64748b" stroke-width="2" marker-end="url(#a)"/>
+<text x="212" y="226" font-size="13" fill="#64748b">作者出了新版</text>
+<rect x="60" y="246" width="280" height="62" rx="10" fill="#fee2e2" stroke="#dc2626"/>
+<text x="200" y="272" text-anchor="middle" font-size="15" font-weight="700" fill="#b91c1c">冲突！</text>
+<text x="200" y="294" text-anchor="middle" font-size="13" fill="#7f1d1d">你和作者的字混在同一页，只能逐行对照</text>
+<rect x="470" y="58" width="170" height="140" rx="6" fill="#f8fafc" stroke="#cbd5e1"/>
+<g stroke-width="7" stroke-linecap="round" stroke="#93c5fd">
+<line x1="488" y1="78" x2="620" y2="78"/><line x1="488" y1="96" x2="600" y2="96"/><line x1="488" y1="114" x2="612" y2="114"/>
+<line x1="488" y1="132" x2="596" y2="132"/><line x1="488" y1="150" x2="618" y2="150"/><line x1="488" y1="168" x2="590" y2="168"/><line x1="488" y1="184" x2="606" y2="184"/></g>
+<g transform="rotate(4 690 92)"><rect x="645" y="68" width="92" height="48" rx="3" fill="#fde68a" stroke="#f59e0b"/><text x="691" y="97" text-anchor="middle" font-size="13" fill="#78350f">便利贴 1</text></g>
+<g transform="rotate(-3 690 158)"><rect x="645" y="134" width="92" height="48" rx="3" fill="#fde68a" stroke="#f59e0b"/><text x="691" y="163" text-anchor="middle" font-size="13" fill="#78350f">便利贴 2</text></g>
+<line x1="600" y1="204" x2="600" y2="238" stroke="#64748b" stroke-width="2" marker-end="url(#a)"/>
+<text x="612" y="226" font-size="13" fill="#64748b">作者出了新版</text>
+<rect x="450" y="246" width="300" height="62" rx="10" fill="#dcfce7" stroke="#16a34a"/>
+<text x="600" y="272" text-anchor="middle" font-size="15" font-weight="700" fill="#15803d">✓ 换上新书，便利贴贴回去</text>
+<text x="600" y="294" text-anchor="middle" font-size="13" fill="#14532d">书页（上游代码）一个字都没动过</text>
+</svg>

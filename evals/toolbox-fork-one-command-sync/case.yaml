@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: toolbox-fork-one-command-sync
+context:
+  scaffold_script: place-files.sh
+expected_outcome: |
+  vcp-overlay 装进仓库（runtime 模式），plan 无待处理，apply 后在新分支 local/overlay-* 上、位于 upstream/main 之上，git status 干净；补丁对 handler.js 和 sleep.js 生效（check.js 通过），config.env 作为本机专属文件保留用户版本；告诉用户启动命令要加 -r vcp-overlay/overlay.js、origin 指向上游需要先 fork、以后用 bash vcp-overlay/sync.sh 同步。

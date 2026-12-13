@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 440" font-family="-apple-system,'PingFang SC','Microsoft YaHei','Noto Sans CJK SC','WenQuanYi Zen Hei',sans-serif">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#64748b"/></marker></defs>
+<rect x="1" y="1" width="798" height="438" rx="14" fill="#fff" stroke="#e5e7eb"/>
+<text x="40" y="36" font-size="17" font-weight="700" fill="#1f2937">同步时发生了什么</text>
+<rect x="40" y="54" width="310" height="44" rx="10" fill="#f8fafc" stroke="#cbd5e1"/><circle cx="66" cy="76" r="13" fill="#1f2937"/><text x="66" y="81" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">1</text><text x="90" y="81" font-size="14" fill="#1f2937">撤下便利贴（仅磁盘模式）</text>
+<rect x="40" y="114" width="310" height="44" rx="10" fill="#f8fafc" stroke="#cbd5e1"/><circle cx="66" cy="136" r="13" fill="#1f2937"/><text x="66" y="141" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">2</text><text x="90" y="141" font-size="14" fill="#1f2937">检查：有没有人直接改了上游文件</text>
+<rect x="40" y="174" width="310" height="44" rx="10" fill="#f8fafc" stroke="#cbd5e1"/><circle cx="66" cy="196" r="13" fill="#1f2937"/><text x="66" y="201" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">3</text><text x="90" y="201" font-size="14" fill="#1f2937">换新版：rebase 到上游最新</text>
+<rect x="40" y="234" width="310" height="44" rx="10" fill="#f8fafc" stroke="#cbd5e1"/><circle cx="66" cy="256" r="13" fill="#1f2937"/><text x="66" y="261" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">4</text><text x="90" y="261" font-size="14" fill="#1f2937">逐张检查便利贴还能不能贴</text>
+<rect x="40" y="294" width="310" height="44" rx="10" fill="#f8fafc" stroke="#cbd5e1"/><circle cx="66" cy="316" r="13" fill="#1f2937"/><text x="66" y="321" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">5</text><text x="90" y="321" font-size="14" fill="#1f2937">贴回去</text>
+<g stroke="#64748b" stroke-width="2" marker-end="url(#a)"><line x1="195" y1="98" x2="195" y2="112"/><line x1="195" y1="158" x2="195" y2="172"/><line x1="195" y1="218" x2="195" y2="232"/><line x1="195" y1="278" x2="195" y2="292"/></g>
+<text x="440" y="76" font-size="12" fill="#64748b">顺便把你最近直接在文件里改的，存成新便利贴</text>
+<line x1="350" y1="72" x2="430" y2="72" stroke="#cbd5e1" stroke-dasharray="3 3"/>
+<text x="440" y="141" font-size="12" fill="#b91c1c">有 → 立刻停下，什么都不动，告诉你是哪个文件</text>
+<line x1="350" y1="136" x2="430" y2="136" stroke="#fca5a5" stroke-dasharray="3 3"/>
+<rect x="440" y="172" width="330" height="50" rx="10" fill="#dcfce7" stroke="#16a34a"/><text x="456" y="193" font-size="14" font-weight="700" fill="#15803d">✓ 原文还在</text><text x="456" y="212" font-size="12" fill="#15803d">直接贴上（绝大多数情况）</text>
+<rect x="440" y="232" width="330" height="50" rx="10" fill="#ede9fe" stroke="#7c3aed"/><text x="456" y="253" font-size="14" font-weight="700" fill="#6d28d9">自动修复：作者改了附近的代码</text><text x="456" y="272" font-size="12" fill="#6d28d9">工具自动把便利贴改好，你什么都不用做</text>
+<rect x="440" y="292" width="330" height="50" rx="10" fill="#fee2e2" stroke="#dc2626"/><text x="456" y="313" font-size="14" font-weight="700" fill="#b91c1c">⚔ 作者改了同一行</text><text x="456" y="332" font-size="12" fill="#b91c1c">只跳过这一张，其余照常；告诉你看哪里</text>
+<g fill="none" stroke="#94a3b8" stroke-width="1.5" marker-end="url(#a)"><path d="M350 256 C395 256 395 197 438 197"/><path d="M350 256 L438 257"/><path d="M350 256 C395 256 395 317 438 317"/></g>
+<rect x="40" y="370" width="730" height="46" rx="10" fill="#f1f5f9" stroke="#94a3b8"/>
+<text x="405" y="399" text-anchor="middle" font-size="14" fill="#334155">任何一步出错 → <tspan font-weight="700">自动撤回到同步之前</tspan>的样子，你的代码不会坏在半路</text>
+</svg>

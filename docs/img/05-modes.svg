@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 330" font-family="-apple-system,'PingFang SC','Microsoft YaHei','Noto Sans CJK SC','WenQuanYi Zen Hei',sans-serif">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#64748b"/></marker></defs>
+<rect x="1" y="1" width="798" height="328" rx="14" fill="#fff" stroke="#e5e7eb"/>
+<rect x="24" y="20" width="366" height="290" rx="12" fill="#eff6ff" stroke="#93c5fd"/>
+<text x="207" y="52" text-anchor="middle" font-size="17" font-weight="700" fill="#1e40af">VCPToolBox：内存模式</text>
+<rect x="50" y="74" width="140" height="70" rx="8" fill="#fff" stroke="#93c5fd"/>
+<text x="120" y="102" text-anchor="middle" font-size="13" font-weight="700" fill="#1f2937">硬盘上的文件</text>
+<text x="120" y="124" text-anchor="middle" font-size="12" fill="#475569">上游原样，不改</text>
+<line x1="192" y1="109" x2="228" y2="109" stroke="#64748b" stroke-width="2" marker-end="url(#a)"/>
+<rect x="230" y="74" width="140" height="70" rx="8" fill="#fff" stroke="#f59e0b"/>
+<text x="300" y="102" text-anchor="middle" font-size="13" font-weight="700" fill="#1f2937">内存里的代码</text>
+<text x="300" y="124" text-anchor="middle" font-size="12" fill="#92400e">已贴好便利贴</text>
+<text x="207" y="172" text-anchor="middle" font-size="12" fill="#475569">程序启动、读取代码的那一刻，边读边改</text>
+<text x="44" y="212" font-size="13" fill="#1f2937">适合：纯 Node 服务端</text>
+<text x="44" y="240" font-size="13" fill="#1f2937">你要做的：启动命令多加一个参数</text>
+<text x="44" y="268" font-family="Menlo,Consolas,'DejaVu Sans Mono',monospace" font-size="12" fill="#1e40af">node -r ./vcp-overlay/overlay.js server.js</text>
+<rect x="410" y="20" width="366" height="290" rx="12" fill="#fffbeb" stroke="#fcd34d"/>
+<text x="593" y="52" text-anchor="middle" font-size="17" font-weight="700" fill="#92400e">VCPChat：磁盘模式</text>
+<rect x="436" y="74" width="140" height="70" rx="8" fill="#fff" stroke="#f59e0b"/>
+<text x="506" y="102" text-anchor="middle" font-size="13" font-weight="700" fill="#1f2937">硬盘上的文件</text>
+<text x="506" y="124" text-anchor="middle" font-size="12" fill="#92400e">直接写入改动</text>
+<rect x="616" y="74" width="140" height="70" rx="8" fill="#fff" stroke="#cbd5e1"/>
+<text x="686" y="102" text-anchor="middle" font-size="13" font-weight="700" fill="#1f2937">git</text>
+<text x="686" y="124" text-anchor="middle" font-size="12" fill="#475569">“假装没看见”</text>
+<line x1="578" y1="109" x2="614" y2="109" stroke="#64748b" stroke-width="2" marker-end="url(#a)"/>
+<text x="593" y="172" text-anchor="middle" font-size="12" fill="#475569">同步时先撤下、换新版、再写回</text>
+<text x="430" y="212" font-size="13" fill="#1f2937">适合：Electron 桌面应用（界面、样式、网页）</text>
+<text x="430" y="240" font-size="13" fill="#1f2937">你要做的：<tspan font-weight="700">什么都不用改</tspan>，照常启动</text>
+<text x="430" y="268" font-size="12" fill="#92400e">以后想改什么，直接改文件；下次同步自动存成便利贴</text>
+<text x="400" y="322" text-anchor="middle" font-size="11" fill="#94a3b8">安装时自动判断用哪种，不用你选</text>
+</svg>

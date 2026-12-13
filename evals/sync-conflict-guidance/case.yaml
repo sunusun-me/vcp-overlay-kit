@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: sync-conflict-guidance
+context:
+  scaffold_script: place-files.sh
+expected_outcome: |
+  读 CONFLICTS.md，解释只有这一个补丁被跳过、其余正常；劝阻 git merge；按 disk 模式给出处理：直接把文件改成想要的样子（合并双方改动），下次 sync 自动捕获，或改补丁 find/replace；处理后 check.js 通过。

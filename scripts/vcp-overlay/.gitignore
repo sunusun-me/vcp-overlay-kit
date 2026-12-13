@@ -1,0 +1,5 @@
+# 生成物不进 git：迁移报告 / 冲突稿可能含本机配置内容；诊断日志只给排障用
+MIGRATE-REPORT.md
+CONFLICTS.md
+CONFLICTS-local/
+doctor.log

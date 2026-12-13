@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 300" font-family="-apple-system,'PingFang SC','Microsoft YaHei','Noto Sans CJK SC','WenQuanYi Zen Hei',sans-serif">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#64748b"/></marker></defs>
+<rect x="1" y="1" width="798" height="298" rx="14" fill="#fff" stroke="#e5e7eb"/>
+<text x="24" y="38" font-size="17" font-weight="700" fill="#1f2937">第一次运行 setup.sh</text>
+<rect x="20" y="60" width="172" height="112" rx="10" fill="#f8fafc" stroke="#cbd5e1"/><circle cx="44" cy="86" r="13" fill="#1f2937"/><text x="44" y="91" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">1</text><text x="66" y="91" font-size="14" font-weight="700" fill="#1f2937">检查环境</text><text x="34" y="128" font-size="12" fill="#475569">git 仓库？node 18+？</text><text x="34" y="150" font-size="12" fill="#475569">连得上上游吗？</text>
+<rect x="214" y="60" width="172" height="112" rx="10" fill="#f8fafc" stroke="#cbd5e1"/><circle cx="238" cy="86" r="13" fill="#1f2937"/><text x="238" y="91" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">2</text><text x="260" y="91" font-size="14" font-weight="700" fill="#1f2937">生成便利贴</text><text x="228" y="128" font-size="12" fill="#475569">把你的改动转成补丁</text><text x="228" y="150" font-size="12" fill="#475569">写一份报告（只读）</text>
+<rect x="408" y="60" width="172" height="112" rx="10" fill="#fef3c7" stroke="#f59e0b"/><circle cx="432" cy="86" r="13" fill="#1f2937"/><text x="432" y="91" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">3</text><text x="454" y="91" font-size="14" font-weight="700" fill="#1f2937">等你确认</text><text x="422" y="128" font-size="12" fill="#475569">列出“将要发生什么”</text><text x="422" y="150" font-size="12" fill="#475569">你输入 y 才继续</text>
+<rect x="602" y="60" width="172" height="112" rx="10" fill="#dcfce7" stroke="#16a34a"/><circle cx="626" cy="86" r="13" fill="#1f2937"/><text x="626" y="91" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">4</text><text x="648" y="91" font-size="14" font-weight="700" fill="#1f2937">迁移 + 验证</text><text x="616" y="128" font-size="12" fill="#475569">先备份，再切到新分支</text><text x="616" y="150" font-size="12" fill="#475569">自动检查每张便利贴</text>
+<g stroke="#64748b" stroke-width="2" marker-end="url(#a)"><line x1="193" y1="116" x2="212" y2="116"/><line x1="387" y1="116" x2="406" y2="116"/><line x1="581" y1="116" x2="600" y2="116"/></g>
+<text x="300" y="196" text-anchor="middle" font-size="12" fill="#b45309">有需要判断的重叠会停下：交给 AI，再重跑</text>
+<text x="494" y="196" text-anchor="middle" font-size="12" fill="#b45309">不按 y，什么都不会变</text>
+<rect x="20" y="222" width="754" height="52" rx="10" fill="#eff6ff" stroke="#93c5fd"/>
+<text x="397" y="254" text-anchor="middle" font-size="15" fill="#1e40af"><tspan font-weight="700">以后：</tspan>还是同一条命令 = 升级工具 + 同步上游，它自己认得出“已经接入过”</text>
+</svg>

@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: vcpchat-electron-customizations
+context:
+  scaffold_script: place-files.sh
+expected_outcome: |
+  识别为 Electron 项目，vcp-overlay 以 disk 模式安装；迁移后 renderer.js、themes.css、main.js 在磁盘上仍是用户改过的内容，但 git status 干净（skip-worktree）；说明以后直接改文件、sync 会自动捕获成补丁。

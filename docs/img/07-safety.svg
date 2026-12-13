@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 300" font-family="-apple-system,'PingFang SC','Microsoft YaHei','Noto Sans CJK SC','WenQuanYi Zen Hei',sans-serif">
+<rect x="1" y="1" width="798" height="298" rx="14" fill="#fff" stroke="#e5e7eb"/>
+<text x="24" y="38" font-size="17" font-weight="700" fill="#1f2937">AI 的权限边界（写在 AGENTS.md 第 1 节）</text>
+<rect x="20" y="56" width="244" height="224" rx="12" fill="#f0fdf4" stroke="#86efac"/><text x="142" y="88" text-anchor="middle" font-size="16" font-weight="700" fill="#15803d">✓ 可以直接做</text><line x1="36" y1="102" x2="248" y2="102" stroke="#86efac"/>
+<circle cx="42" cy="127" r="3" fill="#15803d"/><text x="54" y="132" font-size="13" fill="#1f2937">读脚本、读报告</text>
+<circle cx="42" cy="159" r="3" fill="#15803d"/><text x="54" y="164" font-size="13" fill="#1f2937">生成补丁和报告（只读）</text>
+<circle cx="42" cy="191" r="3" fill="#15803d"/><text x="54" y="196" font-size="13" fill="#1f2937">检查、诊断</text>
+<circle cx="42" cy="223" r="3" fill="#15803d"/><text x="54" y="228" font-size="13" fill="#1f2937">修改补丁文件</text>
+<rect x="278" y="56" width="244" height="224" rx="12" fill="#fffbeb" stroke="#fcd34d"/><text x="400" y="88" text-anchor="middle" font-size="16" font-weight="700" fill="#b45309">? 必须先问你</text><line x1="294" y1="102" x2="506" y2="102" stroke="#fcd34d"/>
+<circle cx="300" cy="127" r="3" fill="#b45309"/><text x="312" y="132" font-size="13" fill="#1f2937">迁移（会切换分支）</text>
+<circle cx="300" cy="159" r="3" fill="#b45309"/><text x="312" y="164" font-size="13" fill="#1f2937">修改你的启动脚本</text>
+<circle cx="300" cy="191" r="3" fill="#b45309"/><text x="312" y="196" font-size="13" fill="#1f2937">推送到 GitHub</text>
+<circle cx="300" cy="223" r="3" fill="#b45309"/><text x="312" y="228" font-size="13" fill="#1f2937">修改 origin 地址</text>
+<rect x="536" y="56" width="244" height="224" rx="12" fill="#fef2f2" stroke="#fca5a5"/><text x="658" y="88" text-anchor="middle" font-size="16" font-weight="700" fill="#b91c1c">✗ 绝对不做</text><line x1="552" y1="102" x2="764" y2="102" stroke="#fca5a5"/>
+<circle cx="558" cy="127" r="3" fill="#b91c1c"/><text x="570" y="132" font-size="13" fill="#1f2937">读取或外发配置内容</text>
+<circle cx="558" cy="159" r="3" fill="#b91c1c"/><text x="570" y="164" font-size="13" fill="#1f2937">git merge 上游</text>
+<circle cx="558" cy="191" r="3" fill="#b91c1c"/><text x="570" y="196" font-size="13" fill="#1f2937">reset --hard、clean、删分支</text>
+<circle cx="558" cy="223" r="3" fill="#b91c1c"/><text x="570" y="228" font-size="13" fill="#1f2937">推送到作者的仓库</text>
+<circle cx="558" cy="255" r="3" fill="#b91c1c"/><text x="570" y="260" font-size="13" fill="#1f2937">sudo、全局安装软件</text>
+</svg>

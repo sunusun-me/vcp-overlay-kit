@@ -1,0 +1,37 @@
+{
+  "manifestVersion": "1.0.0",
+  "name": "OverlaySync",
+  "version": "0.1.0",
+  "displayName": "定制层同步（OverlaySync）",
+  "description": "查看并同步接入了定制层（vcp-overlay-kit）的 VCPToolBox / VCPChat 仓库：落后上游多少、补丁还能不能贴上、一键同步 VCPChat。只读查询无需验证码；同步需要管理员验证码。前提：仓库已按 vcp-overlay-kit 接入定制层。",
+  "author": "vcp-overlay-kit",
+  "pluginType": "synchronous",
+  "requiresAdmin": true,
+  "entryPoint": {
+    "type": "nodejs",
+    "command": "node OverlaySync.js"
+  },
+  "communication": {
+    "protocol": "stdio",
+    "timeout": 900000
+  },
+  "configSchema": {
+    "OVERLAY_REPOS": {
+      "type": "string",
+      "description": "要管理的仓库路径，逗号分隔。默认只有 VCPToolBox 自身；把 VCPChat 的路径加进来即可管理它，例如 /Users/me/VCPChat",
+      "default": ""
+    }
+  },
+  "capabilities": {
+    "invocationCommands": [
+      {
+        "commandIdentifier": "Status",
+        "description": "只读：查看各仓库定制层的状态——落后上游几个提交、补丁现在是否全部可用、下次同步预计有几个补丁要自动修复或人工处理、是否有未处理的冲突。会从 GitHub 拉取上游信息，不修改任何文件。\n参数：\n- command (字符串, 必需): Status\n调用格式:\n<<<[TOOL_REQUEST]>>>\ntool_name:「始」OverlaySync「末」,\ncommand:「始」Status「末」\n<<<[END_TOOL_REQUEST]>>>"
+      },
+      {
+        "commandIdentifier": "Sync",
+        "description": "同步一个仓库到上游最新并重新套上补丁（rebase，不 merge；失败自动撤回）。会修改该仓库的文件，所以必须提供用户给出的 6 位管理员验证码；不要猜测或编造验证码，先向用户索取。VCPToolBox 自身不能在运行中同步（会提示正确做法）。同步不会推送，推送由用户自己决定。\n参数：\n- command (字符串, 必需): Sync\n- repo (字符串, 必需): 仓库目录名，例如 VCPChat（以 Status 的输出为准）\n- requireAdmin (字符串, 必需): 用户提供的 6 位管理员验证码\n调用格式:\n<<<[TOOL_REQUEST]>>>\ntool_name:「始」OverlaySync「末」,\ncommand:「始」Sync「末」,\nrepo:「始」VCPChat「末」,\nrequireAdmin:「始」123456「末」\n<<<[END_TOOL_REQUEST]>>>"
+      }
+    ]
+  }
+}

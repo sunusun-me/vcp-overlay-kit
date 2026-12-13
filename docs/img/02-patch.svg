@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 320" font-family="-apple-system,'PingFang SC','Microsoft YaHei','Noto Sans CJK SC','WenQuanYi Zen Hei',sans-serif">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#f59e0b"/></marker></defs>
+<rect x="1" y="1" width="798" height="318" rx="14" fill="#fff" stroke="#e5e7eb"/>
+<text x="30" y="40" font-size="16" font-weight="700" fill="#1f2937">上游文件 server.js</text>
+<rect x="30" y="54" width="350" height="170" rx="8" fill="#0f172a"/>
+<rect x="38" y="128" width="334" height="26" rx="4" fill="#fde68a" fill-opacity=".25" stroke="#f59e0b"/>
+<g font-family="Menlo,Consolas,'DejaVu Sans Mono','WenQuanYi Zen Hei Mono',monospace" font-size="13" fill="#cbd5e1">
+<text x="48" y="84">const express = require('express');</text>
+<text x="48" y="112">const app = express();</text>
+<text x="48" y="146" fill="#fde68a">const timeout = 3000;</text>
+<text x="48" y="178">app.listen(port);</text>
+<text x="48" y="206" fill="#64748b">// …</text></g>
+<line x1="376" y1="141" x2="436" y2="141" stroke="#f59e0b" stroke-width="2.5" marker-end="url(#a)"/>
+<g transform="rotate(1.5 600 140)">
+<rect x="440" y="40" width="330" height="190" rx="4" fill="#fef3c7" stroke="#f59e0b"/>
+<text x="460" y="70" font-size="16" font-weight="700" fill="#78350f">便利贴（补丁）</text>
+<text x="460" y="102" font-size="13" fill="#92400e">找这段原文（锚点）：</text>
+<text x="460" y="126" font-family="Menlo,Consolas,'DejaVu Sans Mono','WenQuanYi Zen Hei Mono',monospace" font-size="13" fill="#1f2937">const timeout = 3000;</text>
+<text x="460" y="160" font-size="13" fill="#92400e">改成：</text>
+<text x="460" y="184" font-family="Menlo,Consolas,'DejaVu Sans Mono','WenQuanYi Zen Hei Mono',monospace" font-size="13" fill="#1f2937">const timeout = 10000;</text>
+<text x="460" y="214" font-size="12" fill="#a16207">存放在 vcp-overlay/patches/ 里的一个 .js 文件</text></g>
+<text x="30" y="262" font-size="14" fill="#1f2937">它不记“第几行”，只记<tspan font-weight="700">原文</tspan>：作者在上面加了代码、行号全变了，照样找得到。</text>
+<text x="30" y="290" font-size="14" fill="#1f2937">唯一的要求：这段原文在文件里<tspan font-weight="700">独一无二</tspan>（工具自动挑选，不用你操心）。</text>
+</svg>
