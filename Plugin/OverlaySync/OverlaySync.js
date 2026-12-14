@@ -24,11 +24,21 @@ function run(cmd, args, cwd, opts = {}) {
 }
 const git = (cwd, ...a) => run('git', ['-c', 'core.quotepath=off', ...a], cwd);
 
-// 仓库列表：自身 + OVERLAY_REPOS
+// 仓库列表：自身 + OVERLAY_REPOS + 同级目录里已接入定制层的仓库（VCPChat 通常和 VCPToolBox 放在一起）。
+// 自动发现让插件零配置可用，也不怕插件商店更新时 Plugin/OverlaySync/config.env 被挪进 Plugin/.backup/。
+function siblings() {
+  const parent = path.dirname(SELF);
+  try {
+    return fs.readdirSync(parent, { withFileTypes: true })
+      .filter((d) => d.isDirectory() && !d.name.startsWith('.'))
+      .map((d) => path.join(parent, d.name))
+      .filter((p) => fs.existsSync(path.join(p, '.git')) && toolDir(p));
+  } catch { return []; }
+}
 function repoList() {
   const extra = (process.env.OVERLAY_REPOS || '').split(/[,\n]/).map((s) => s.trim()).filter(Boolean);
   const seen = new Set(), list = [];
-  for (const p of [BASE, ...extra]) {
+  for (const p of [BASE, ...extra, ...siblings()]) {
     const r = real(p.replace(/^~(?=$|\/)/, process.env.HOME || '~'));
     if (!seen.has(r)) { seen.add(r); list.push(r); }
   }
@@ -130,7 +140,11 @@ process.stdin.on('end', () => {
   try {
     const args = input.trim() ? JSON.parse(input) : {};
     const cmd = String(args.command || args.Command || 'Status').trim().toLowerCase();
-    if (cmd === 'status') return ok(['# 定制层状态', ...repoList().map(status)].join('\n\n'));
+    if (cmd === 'status') {
+      const repos = repoList(), parts = ['# 定制层状态', ...repos.map(status)];
+      if (repos.length === 1) parts.push('（只找到 VCPToolBox 自身。VCPChat 不在同级目录的话，在 Plugin/OverlaySync/config.env 或 VCPToolBox 的 config.env 里写 OVERLAY_REPOS=<VCPChat 路径>）');
+      return ok(parts.join('\n\n'));
+    }
     if (cmd === 'sync') return ok(sync(args));
     fail(`未知命令 ${args.command}。可用：Status、Sync`);
   } catch (e) { fail(e.message); }

@@ -31,7 +31,7 @@ Windows：在 Git Bash 里运行（安装 Git for Windows 自带）。需要 nod
 
 > 看看我的 VCP 定制层状态。  /  帮我同步 VCPChat。
 
-只读查询直接回答；同步要你给出管理员验证码才会执行。安装：管理面板 → 插件商店 → 添加源 `https://github.com/sunusun-me/vcp-overlay-kit`；或把 `Plugin/OverlaySync/` 复制进 `VCPToolBox/Plugin/`。详见 [Plugin/OverlaySync/README.md](Plugin/OverlaySync/README.md)。
+只读查询直接回答；同步要你给出管理员验证码才会执行。安装：管理面板 → 插件商店 → 添加源（类型选 GitHub）`https://github.com/sunusun-me/vcp-overlay-kit`；或把 `Plugin/OverlaySync/` 复制进 `VCPToolBox/Plugin/`。详见 [Plugin/OverlaySync/README.md](Plugin/OverlaySync/README.md)。
 
 ## 迁移后还需要做的
 

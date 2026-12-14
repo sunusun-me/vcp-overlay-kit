@@ -72,6 +72,7 @@ bash <本目录>/setup.sh <仓库路径>
 - **disk（VCPChat）**：无需改启动。请用户把改过的功能点一遍。
 - 推送：征得同意后 `git push -u origin <新分支>`（origin 必须是用户自己的仓库）。
 - 告诉用户以后只需一条命令：`bash <本目录>/setup.sh <仓库>`（已接入的仓库会自动升级工具 + 同步上游）。
+- 用户把定制层目录改过名（不叫 `vcp-overlay/`）：setup.sh 会识别并停下、不做改动；这种仓库直接用它自己的 `<目录>/sync.sh`。
 
 ## 5. 日常同步时的问题
 
@@ -79,14 +80,15 @@ bash <本目录>/setup.sh <仓库路径>
 
 - `⚔️ … CONFLICTS.md`：用户和上游改了同一行，**只有这一个补丁**被跳过，其余照常。读 `CONFLICTS.md`（只含代码），按冲突标记更新补丁；disk 模式也可以直接把文件改成想要的样子，下次同步自动捕获。**不要 `git merge`**
 - `⚔️ … CONFLICTS-local/`：本机配置和上游改了同一处，已保留用户版本。这类文件可能含密钥：**不要读内容**，请用户自己对照合并稿补上上游新增的配置项
-- `❌ 这些上游文件被直接改了`：守卫拦截、什么都没变。代码 → runtime 模式重跑 setup（会转补丁）；`package.json` 等 → 还原或写进 `vcp-overlay/LOCAL_FILES`
+- `📌 … 已记为本机专属`：VCP 自己写了受跟踪的配置（启动时的配置迁移、管理面板、插件商店），未提交的非代码文件会自动记入 `LOCAL_FILES`，无需处理
+- `❌ 这些上游文件被直接改了`：守卫拦截、什么都没变（只剩代码文件或已提交的改动）。代码 → runtime 模式重跑 setup（会转补丁）；`package.json` 等 → 还原或写进 `vcp-overlay/LOCAL_FILES`
 - 任何不明情况：`bash vcp-overlay/doctor.sh`，读 `vcp-overlay/doctor.log`（不含配置内容）
 
 更多踩坑与诊断思路：`references/troubleshooting.md`。
 
 ## 5.5 VCP 插件 OverlaySync（可选）
 
-用户想“在聊天里同步”时，介绍并（征得同意后）安装 `Plugin/OverlaySync/`：复制到 `VCPToolBox/Plugin/OverlaySync/`，按其 README 写 `config.env`（`OVERLAY_REPOS` 填 VCPChat 路径；只写路径，不碰其他配置），并提醒用户在 Agent 提示词里加 `{{VCPOverlaySync}}`。它只覆盖接入后的日常：`Status` 只读，`Sync` 需要用户给出管理员验证码。你（或 VCP 里的 AI）**绝不猜测、记录或复用验证码**。
+用户想“在聊天里同步”时，介绍并（征得同意后）安装 `Plugin/OverlaySync/`：复制到 `VCPToolBox/Plugin/OverlaySync/`。和 VCPToolBox 放在同一目录下、已接入的仓库（如 VCPChat）会被自动找到；不在同一目录时才按其 README 写 `config.env`（`OVERLAY_REPOS` 填 VCPChat 路径；只写路径，不碰其他配置），并提醒用户在 Agent 提示词里加 `{{VCPOverlaySync}}`。它只覆盖接入后的日常：`Status` 只读，`Sync` 需要用户给出管理员验证码。你（或 VCP 里的 AI）**绝不猜测、记录或复用验证码**。
 
 ## 6. 工作方式上的建议
 

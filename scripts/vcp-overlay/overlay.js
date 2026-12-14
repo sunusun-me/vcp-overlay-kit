@@ -90,7 +90,10 @@ if (wraps.length) {
 //    摘要一律打到 stderr：stdio 插件靠 stdout 与 server 通信，绝不能污染。
 function writeStatus() {
   if (isChild && !status.applied.length && !status.failed.length) return; // 与补丁无关的子进程不留痕
-  const dir = fs.existsSync(path.join(ROOT, '.vcp-run')) ? path.join(ROOT, '.vcp-run') : require('os').tmpdir();
+  // 主进程负责建目录（git 已在 install.sh 里忽略它）；子进程只在目录已存在时写，建不了才退到系统临时目录
+  const run = path.join(ROOT, '.vcp-run');
+  if (!isChild) { try { fs.mkdirSync(run, { recursive: true }); } catch {} }
+  const dir = fs.existsSync(run) ? run : require('os').tmpdir();
   try { fs.writeFileSync(path.join(dir, `overlay-${main}.json`), JSON.stringify(status, null, 2)); } catch {}
 }
 setTimeout(() => {

@@ -40,6 +40,27 @@ for f in $( { G diff --name-only --diff-filter=M "$BASE" HEAD; G diff --name-onl
   is_local "$f" && continue
   if grep -qxF -- "$f" <<<"$ALLOW"; then allowed+=("$f"); else bad+=("$f"); fi
 done
+# 1b) 未提交的非代码文件（VCP 启动时的配置迁移、管理面板/插件商店保存的 JSON 等）= 本机配置：
+#     自动记入 LOCAL_FILES（保留你的版本，上游更新时三方合并），不拦同步。代码文件仍然拦下。
+if [ ${#bad[@]} -gt 0 ]; then
+  PAT=$(node -p "require('./vcp-overlay/lib').PATCHABLE.source")
+  WT=$(G diff --name-only --diff-filter=M HEAD); CM=$(G diff --name-only --diff-filter=M "$BASE" HEAD)
+  auto=(); rest=()
+  for f in "${bad[@]}"; do
+    if [[ ! "$f" =~ $PAT ]] && grep -qxF -- "$f" <<<"$WT" && ! grep -qxF -- "$f" <<<"$CM"; then auto+=("$f"); else rest+=("$f"); fi
+  done
+  if [ ${#auto[@]} -gt 0 ]; then
+    touch vcp-overlay/LOCAL_FILES
+    grep -q '^#' vcp-overlay/LOCAL_FILES || printf '%s\n' '# 本机专属文件：保留你的版本；sync 时上游若有更新，文本自动三方合并，二进制保留你的' >> vcp-overlay/LOCAL_FILES
+    printf '%s\n' "${auto[@]}" >> vcp-overlay/LOCAL_FILES
+    git add vcp-overlay/LOCAL_FILES && git commit -q -m "overlay: 本机配置文件记入 LOCAL_FILES" -- vcp-overlay/LOCAL_FILES
+    LOCALS=$(printf '%s\n' $LOCALS "${auto[@]}" | grep . || true)
+    git update-index --skip-worktree -- "${auto[@]}"
+    echo "📌 这些配置文件被本机改过（多半是 VCP 运行或管理面板写的），已记为本机专属（写进 vcp-overlay/LOCAL_FILES）："
+    printf '   %s\n' "${auto[@]}"
+  fi
+  bad=(${rest[@]+"${rest[@]}"})
+fi
 if [ ${#bad[@]} -gt 0 ]; then
   echo "❌ 这些上游文件被直接改了，同步可能冲突："; printf '   %s\n' ${bad[@]+"${bad[@]}"}
   echo "   处理：代码改动用 bash vcp-overlay/migrate.sh plan 转成补丁（磁盘模式下 sync 会自动捕获）；配置/二进制写进 vcp-overlay/LOCAL_FILES"

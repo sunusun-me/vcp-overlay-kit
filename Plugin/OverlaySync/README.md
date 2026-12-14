@@ -16,19 +16,22 @@
 ## 安装
 
 **方式 1：插件商店**（推荐）
-管理面板 → 插件商店 → 添加源 → 填写 `https://github.com/sunusun-me/vcp-overlay-kit` → 找到 OverlaySync → 安装。
+管理面板 → 插件商店 → 添加源 → 类型选 GitHub，填写 `https://github.com/sunusun-me/vcp-overlay-kit` → 找到 OverlaySync → 安装。
 
 **方式 2：手动**
 把本目录复制到 `VCPToolBox/Plugin/OverlaySync/`，VCPToolBox 会自动加载（无需重启）。
 
-## 配置
+## 配置（多数人不用配）
 
-复制 `config.env.example` 为 `config.env`：
+插件自动管理：VCPToolBox 自身 + **和它放在同一个目录下**、已接入定制层的仓库（例如 `~/VCP/VCPToolBox` 旁边的 `~/VCP/VCPChat`）。定制层目录改过名也能认出来。
+
+VCPChat 放在别处时，复制 `config.env.example` 为 `config.env`：
 
 ```env
-# 要管理的其他仓库（VCPToolBox 自身总是包含在内）
 OVERLAY_REPOS=/Users/me/Documents/Project/VCPChat
 ```
+
+> 从插件商店**更新**插件时，VCPToolBox 会把旧目录（连同 `config.env`）整个挪进 `Plugin/.backup/`。不想每次更新后重写，可以把这一行写进 VCPToolBox 根目录的 `config.env`，效果相同。
 
 VCPChat 必须和 VCPToolBox 在**同一台电脑**上，插件才能管理它。
 
@@ -62,9 +65,17 @@ bash vcp-overlay/sync.sh
 
 这样每次启动都会先同步。`Status` 会照常显示 VCPToolBox 的状态，提醒你什么时候该重启。
 
+VCP 运行时自己会改写几个受 git 跟踪的配置（启动时的配置迁移、在插件商店添加源、管理面板保存设置）。同步时它们会被自动记为本机专属（输出里的 `📌`），保留你的版本，不会拦住同步。
+
 ## 自测
 
 ```bash
 cd VCPToolBox/Plugin/OverlaySync
 echo '{"command":"Status"}' | PROJECT_BASE_PATH=../.. node OverlaySync.js
 ```
+
+（直接运行时不会读取本目录的 `config.env`；同级目录的仓库照样会被找到。）
+
+## 实测
+
+0.2.0 在真实运行的 VCPToolBox（上游 2026-12-14 版本，带 `-r overlay.js` 启动）里验证过：插件被加载并热重载；`{{VCPOverlaySync}}` 展开进系统提示词；AI 发出的 `Status` / `Sync` 调用被执行、结果回灌给 AI；缺验证码 / 错验证码 / 同步自身 / 未知仓库都被正确拒绝；带正确验证码真实同步了 VCPChat（磁盘模式）；`OverlaySync:Sync` 审批规则命中 `Sync`、不命中 `Status`；插件商店添加本仓库为 GitHub 源后能列出并安装 OverlaySync。

@@ -6,8 +6,11 @@
 #          迁移前自动备份，结束时打印回退命令；唯一的不可逆前一步（切分支）会先征求你同意。
 set -euo pipefail
 KIT="$(cd "$(dirname "$0")" && pwd)"
-REPO="."; YES=0; ARGS=()
-for a in "$@"; do case "$a" in --yes|-y) YES=1 ;; --mode|runtime|disk) ARGS+=("$a") ;; -*) echo "未知参数 $a"; exit 2 ;; *) REPO="$a" ;; esac; done
+REPO="."; YES=0; ARGS=(); NEXT=""
+for a in "$@"; do
+  if [ -n "$NEXT" ]; then ARGS+=("$a"); NEXT=""; continue; fi
+  case "$a" in --yes|-y) YES=1 ;; --mode|--upstream) ARGS+=("$a"); NEXT=1 ;; -*) echo "未知参数 $a"; exit 2 ;; *) REPO="$a" ;; esac
+done
 cd "$REPO"; REPO="$(pwd)"
 hr() { printf '\n━━ %s ━━\n' "$1"; }
 
@@ -21,6 +24,15 @@ if git ls-files --error-unmatch vcp-overlay/lib.js >/dev/null 2>&1; then
   bash vcp-overlay/sync.sh
   exit $?
 fi
+
+# ---------- 定制层目录被改过名：本工具包按 vcp-overlay/ 工作，不在旁边再装一份 ----------
+for d in */; do d=${d%/}; [ "$d" = vcp-overlay ] && continue
+  if git ls-files --error-unmatch "$d/lib.js" "$d/sync.sh" "$d/tools/check.js" >/dev/null 2>&1; then
+    echo "⚠️  这个仓库已接入定制层，目录名是 $d/（不是 vcp-overlay/）。为免装出第二份，本命令不做任何改动。"
+    echo "   同步上游：cd \"$REPO\" && bash $d/sync.sh"
+    exit 1
+  fi
+done
 
 # ---------- 第一次：接入 ----------
 hr "1/4 预检与安装（不改动你的代码）"

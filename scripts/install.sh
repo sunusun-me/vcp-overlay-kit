@@ -22,13 +22,21 @@ ok "node $(node -v)，git $(git --version | cut -d' ' -f3)，bash $BASH_VERSION"
 NAME=$(basename "$(pwd)")
 case "$NAME" in *[Cc]hat*) GUESS=VCPChat ;; *) GUESS=VCPToolBox ;; esac
 [ -f package.json ] && grep -q '"electron"' package.json && GUESS=VCPChat
+EXPLICIT=0; [ -n "$UPURL" ] && EXPLICIT=1
 [ -n "$UPURL" ] || UPURL="https://github.com/lioensky/${GUESS}.git"
 
 # 上游远端：用一个“不叫 origin”的远端指向 lioensky —— origin 以后要改成用户自己的仓库，不能拿来当上游
-UPREMOTE=$(git remote -v | awk '/lioensky\// && /\(fetch\)/ && $1 != "origin" {print $1; exit}')
+if [ $EXPLICIT = 1 ]; then   # 显式 --upstream：用 URL 相同的远端；已有的 upstream 指向别处则停下
+  UPREMOTE=$(git remote -v | awk -v u="$UPURL" '$2 == u && /\(fetch\)/ && $1 != "origin" {print $1; exit}')
+  if [ -z "$UPREMOTE" ] && git remote get-url upstream >/dev/null 2>&1; then
+    die "upstream 远端指向 $(git remote get-url upstream)，与 --upstream $UPURL 不同；请先 git remote set-url upstream $UPURL"
+  fi
+else
+  UPREMOTE=$(git remote -v | awk '/lioensky\// && /\(fetch\)/ && $1 != "origin" {print $1; exit}')
+fi
 if [ -z "$UPREMOTE" ]; then
   git remote get-url upstream >/dev/null 2>&1 && die "已有 upstream 远端但不指向 lioensky：$(git remote get-url upstream)；请确认后用 --upstream 指定"
-  SRC=$(git remote get-url origin 2>/dev/null | grep 'lioensky/' || echo "$UPURL")
+  if [ $EXPLICIT = 1 ]; then SRC=$UPURL; else SRC=$(git remote get-url origin 2>/dev/null | grep 'lioensky/' || echo "$UPURL"); fi
   git remote add upstream "$SRC"; UPREMOTE=upstream; ok "已添加上游远端 upstream → $SRC"
 else ok "上游远端：$UPREMOTE → $(git remote get-url "$UPREMOTE")"; fi
 git fetch -q "$UPREMOTE" || die "拉取上游失败（网络？）"
@@ -59,6 +67,7 @@ if [ -f vcp-overlay/MODE ]; then [ "$(cat vcp-overlay/MODE)" = "$MODE" ] || warn
 elif [ "$MODE" = disk ]; then echo disk > vcp-overlay/MODE; fi
 EX="$(git rev-parse --git-dir)/info/exclude"; mkdir -p "$(dirname "$EX")"
 grep -qxF 'vcp-overlay/doctor.log' "$EX" 2>/dev/null || echo 'vcp-overlay/doctor.log' >> "$EX"
+grep -qxF '.vcp-run/' "$EX" 2>/dev/null || echo '.vcp-run/' >> "$EX"   # overlay.js 的运行记录（coverage.js 读它）
 chmod +x vcp-overlay/*.sh
 [ "$UPREMOTE" = upstream ] || { echo "$UPREMOTE/main" > vcp-overlay/UPSTREAM; ok "上游远端名为 $UPREMOTE，已记入 vcp-overlay/UPSTREAM"; }
 ok "$([ $UPGRADE = 1 ] && echo 已升级 || echo 已安装) vcp-overlay/（模式：$(cat vcp-overlay/MODE 2>/dev/null || echo runtime)）"

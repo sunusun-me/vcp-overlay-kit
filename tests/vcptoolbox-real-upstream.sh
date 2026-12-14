@@ -37,11 +37,17 @@ t "插件子进程也套上补丁" "grep -q '\[my\] patched' <<<\"\$OUT\""
 t "插件 stdout 没被 overlay 污染" "! grep -q '\[overlay\]' <<<\"\${OUT#*|||}\""
 node vcp-overlay/tools/coverage.js > /tmp/e2e-tb-cov.log 2>&1 || true; ls .vcp-run > /tmp/e2e-tb-run.log
 t "coverage 记录到插件子进程" "grep -q 'VCPSleep.*← VCPSleep.js' /tmp/e2e-tb-cov.log"
+printf '{"local":1}\n' > toolApprovalConfig.json                       # 模拟管理面板保存配置（未提交的 JSON）
 cd "$SRC"; git branch -f e2e-up origin/main; cd "$W"                  # 上游前进 15 个真实提交
 SYNC_SKIP_BUILD=1 bash vcp-overlay/sync.sh > /tmp/e2e-tb-sync.log 2>&1; rc=$?
 t "sync 成功" "[ $rc = 0 ] && grep -q '同步完成' /tmp/e2e-tb-sync.log"
 t "sync 后在上游最新之上" "git merge-base --is-ancestor upstream/main HEAD"
 t "sync 后补丁全部可用" "node vcp-overlay/tools/check.js"
+t "运行时写的 JSON 自动记入 LOCAL_FILES、保留本机版本" "grep -qxF toolApprovalConfig.json vcp-overlay/LOCAL_FILES && grep -q '\"local\"' toolApprovalConfig.json"
+printf '// local\n' >> server.js
+bash vcp-overlay/sync.sh > /tmp/e2e-tb-sync2.log 2>&1 && rc=0 || rc=$?
+t "直接改代码文件仍被守卫拦下" "[ $rc != 0 ] && grep -q 'server.js' /tmp/e2e-tb-sync2.log"
+git checkout -q -- server.js
 echo "== $pass 通过, $fail 失败   (工作目录 $W)"
 cd "$SRC"; git worktree remove --force "$W"
 [ $fail = 0 ]
